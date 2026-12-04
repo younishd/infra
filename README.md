@@ -100,14 +100,6 @@ sudo rm -rf /var/lib/rook
 
 3. Redeploy Rook operator + resources
 
-### Plex
+### Jellyfin
 
-Hack to claim Plex server:
-
-```sh
-kubectl port-forward -n plex service/plex-plex-media-server 32400:32400
-```
-
-http://127.0.0.1:32400/web
-
-Then log into plex.tv and manually set the remote port to the NodePort value (32000) and disable relay.
+Exposed on the tailnet as a LoadBalancer at `http://172.27.100.243:8096` and via Traefik at `https://jellyfin.<baseDomain>`.

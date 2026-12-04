@@ -1,0 +1,36 @@
+deploymentStrategy:
+  type: Recreate
+
+service:
+  type: LoadBalancer
+  port: 8096
+  annotations:
+    lbipam.cilium.io/ips: 172.27.100.243
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations:
+    cert-manager.io/cluster-issuer: "{{ .Values.ingress.clusterIssuer.internal }}"
+  hosts:
+  - host: "jellyfin.{{ .Values.ingress.baseDomain }}"
+    paths:
+    - path: /
+      pathType: Prefix
+  tls:
+  - secretName: jellyfin-tls
+    hosts:
+    - "jellyfin.{{ .Values.ingress.baseDomain }}"
+
+persistence:
+  config:
+    storageClass: general
+    size: 10Gi
+  media:
+    existingClaim: jellyfin-media
+    readOnly: true
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi

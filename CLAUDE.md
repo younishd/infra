@@ -1,0 +1,2 @@
+- There are two Kubernetes clusters (lab and ovh) managed under @clusters
+- Ignore the Ansible and Terraform code unless explicitly instructed otherwise
