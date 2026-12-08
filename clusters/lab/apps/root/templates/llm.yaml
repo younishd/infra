@@ -13,7 +13,7 @@ spec:
     path: "clusters/{{ .Values.destination.name }}/apps/llm"
   - repoURL: https://helm.openwebui.com
     chart: open-webui
-    targetRevision: "18.*"
+    targetRevision: "19.*"
     helm:
       releaseName: open-webui
       values: |
